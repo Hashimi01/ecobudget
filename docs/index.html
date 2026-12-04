@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoBudget sur Le Musée Vivant : rapport mesuré</title>
+<meta name="description" content="Budget de ressources, mesures avant/après et CI : EcoBudget appliqué au Musée Vivant.">
+<style>
+:root { --ink:#14161c; --mute:#5b6070; --line:#e3e0d8; --bg:#fbfaf6; --acc:#1f6f4a; --bad:#b3261e; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:860px; margin:0 auto; padding:40px 20px 64px; }
+h1 { font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.1; margin:.2em 0 .3em; }
+h2 { margin-top:2.2em; font-size:1.35rem; }
+.kicker { color:var(--mute); font-size:.9rem; margin:0; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:28px 0; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+.stat b { display:block; font-size:1.7rem; color:var(--acc); }
+.stat span { color:var(--mute); font-size:.9rem; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); font-size:.95rem; }
+th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+thead th { background:#f1eee6; font-size:.85rem; }
+.over { color:var(--bad); font-weight:700; }
+.over::after { content:" (dépasse)"; font-size:.75em; font-weight:400; }
+code { font:.9em ui-monospace,Consolas,monospace; }
+.ci { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.ci div { border-radius:10px; padding:16px; border:1px solid var(--line); background:#fff; }
+.ci .red { border-left:6px solid var(--bad); } .ci .green { border-left:6px solid var(--acc); }
+.note { color:var(--mute); font-size:.9rem; }
+a { color:var(--acc); }
+@media (max-width:600px) { .ci { grid-template-columns:1fr; } }
+</style></head><body><main>
+<p class="kicker">Nuit de l’Info 2026 · Défi GreenSkill · Équipe GRANDLINE</p>
+<h1>EcoBudget sur Le Musée Vivant</h1>
+<p>Nous avons fixé un <b>budget de ressources</b> avant de mesurer, mesuré le <b>vrai code</b> du Musée Vivant, corrigé chaque dépassement, puis re-mesuré. Une GitHub Action garde ce budget à chaque push.</p>
+
+<div class="stats">
+  <div class="stat"><b>−44 %</b><span>Ko transférés sur 7 pages : 2834 → 1590</span></div>
+  <div class="stat"><b>8 → 0</b><span>dépassements du budget</span></div>
+  <div class="stat"><b>0.97 → 0.54</b><span>gCO2e pour une visite des 7 pages (estimation)</span></div>
+</div>
+
+<h2>1. Le budget (fixé avant de mesurer)</h2>
+<div class="scroll"><table>
+<thead><tr><th>Par page</th><th>Limite</th><th>Par requête API</th><th>Limite</th></tr></thead>
+<tbody>
+<tr><td>Ko transférés</td><td>≤ 300</td><td>Requêtes SQL</td><td>≤ 5</td></tr>
+<tr><td>Requêtes réseau</td><td>≤ 25</td><td>Temps serveur (ms)</td><td>≤ 20</td></tr>
+<tr><td>JavaScript (Ko)</td><td>≤ 100</td><td>Réponse (Ko)</td><td>≤ 40</td></tr>
+<tr><td>SQL par visite</td><td>≤ 15</td><td>Appels sortants</td><td>0</td></tr>
+<tr><td>gCO2e par visite (estimation)</td><td>≤ 0.1</td><td></td><td></td></tr>
+</tbody></table></div>
+
+<h2>2. Avant → après, mesuré</h2>
+<p class="note">Avant : commit <code>df81dcc</code>. Après : <code>a9bd210</code> et suivants. Chromium à 390 px, cache vide, base de données jetable.</p>
+<div class="scroll"><table>
+<thead><tr><th>Page</th><th>Ko transférés</th><th>Requêtes</th><th>gCO2e (estimation)</th></tr></thead>
+<tbody><tr><th scope=row><code>/</code></th><td><span>217</span> → <b>198</b></td><td>14 → 14</td><td><span>0.074</span> → <b>0.068</b></td></tr><tr><th scope=row><code>/fresque</code></th><td><span class=over>389</span> → <b>259</b></td><td>14 → 14</td><td><span class=over>0.133</span> → <b>0.088</b></td></tr><tr><th scope=row><code>/salles/espace</code></th><td><span class=over>480</span> → <b>283</b></td><td>17 → 14</td><td><span class=over>0.164</span> → <b>0.096</b></td></tr><tr><th scope=row><code>/oeuvre/1</code></th><td><span>202</span> → <b>186</b></td><td>13 → 13</td><td><span>0.069</span> → <b>0.064</b></td></tr><tr><th scope=row><code>/souvenirs</code></th><td><span class=over>676</span> → <b>253</b></td><td>17 → 13</td><td><span class=over>0.231</span> → <b>0.086</b></td></tr><tr><th scope=row><code>/expositions</code></th><td><span class=over>668</span> → <b>224</b></td><td>22 → 22</td><td><span class=over>0.228</span> → <b>0.077</b></td></tr><tr><th scope=row><code>/machines</code></th><td><span>202</span> → <b>187</b></td><td>15 → 15</td><td><span>0.069</span> → <b>0.064</b></td></tr></tbody></table></div>
+
+<h2>3. L’API : déjà dans le budget</h2>
+<p>Médiane de 5 appels après un échauffement. Aucune instruction SQL répétée (pas de N+1) : rien à corriger, rien n’a été changé.</p>
+<div class="scroll"><table>
+<thead><tr><th>Requête</th><th>SQL</th><th>ms serveur</th><th>Ko</th><th>Appels sortants</th></tr></thead>
+<tbody><tr><th scope=row><code>GET /api/achievements?limit=100</code></th><td>1</td><td>17.7</td><td>28.5</td><td>0</td></tr><tr><th scope=row><code>GET /api/achievements/1</code></th><td>1</td><td>7.85</td><td>0.8</td><td>0</td></tr><tr><th scope=row><code>GET /api/hall-of-fame</code></th><td>1</td><td>8.36</td><td>7.1</td><td>0</td></tr><tr><th scope=row><code>GET /api/stats</code></th><td>1</td><td>5.73</td><td>0.1</td><td>0</td></tr><tr><th scope=row><code>GET /api/themes</code></th><td>0</td><td>6.87</td><td>0.3</td><td>0</td></tr><tr><th scope=row><code>GET /api/exhibitions</code></th><td>2</td><td>8.24</td><td>9.2</td><td>0</td></tr><tr><th scope=row><code>GET /api/exhibitions/1</code></th><td>2</td><td>7.8</td><td>5.3</td><td>0</td></tr><tr><th scope=row><code>GET /api/visite</code></th><td>2</td><td>7.64</td><td>4.5</td><td>0</td></tr><tr><th scope=row><code>GET /api/collections/hasards</code></th><td>2</td><td>5.27</td><td>3</td><td>0</td></tr><tr><th scope=row><code>GET /api/fresque</code></th><td>2</td><td>15.56</td><td>28.6</td><td>0</td></tr></tbody></table></div>
+
+<h2>4. La CI : du rouge au vert</h2>
+<div class="ci">
+  <div class="red"><b>Avant (<code>df81dcc</code>) : rouge</b>
+    <p><code>ecobudget.mjs check budget.json</code> sort avec le code 1 : 8 dépassements.</p>
+    <details><summary>Voir les dépassements</summary><ul><li><code>page /fresque : transferKB = 389 &gt; 300</code></li><li><code>page /fresque : co2G = 0.133 &gt; 0.1 (estimation)</code></li><li><code>page /salles/espace : transferKB = 480 &gt; 300</code></li><li><code>page /salles/espace : co2G = 0.164 &gt; 0.1 (estimation)</code></li><li><code>page /souvenirs : transferKB = 676 &gt; 300</code></li><li><code>page /souvenirs : co2G = 0.231 &gt; 0.1 (estimation)</code></li><li><code>page /expositions : transferKB = 668 &gt; 300</code></li><li><code>page /expositions : co2G = 0.228 &gt; 0.1 (estimation)</code></li></ul></details></div>
+  <div class="green"><b>Après : vert</b>
+    <p>« Budget respecté », code 0. Le job <a href="https://github.com/Hashimi01/musee-vivant/actions/workflows/ecobudget.yml">EcoBudget</a> passe sur <code>main</code>.</p>
+    <p>Si un push dépasse de nouveau, le job échoue, et sur une pull request le tableau est publié en commentaire.</p></div>
+</div>
+
+<h2>5. Ce que nous avons corrigé</h2>
+<ul>
+<li>Les bandeaux de 44 px chargeaient la photo de 800 px : miniatures de 160 px.</li>
+<li>Une seule image de 800 px pour toutes les tailles : <code>srcset</code> 560w/800w et <code>sizes</code>.</li>
+<li>Toute la galerie se chargeait sur téléphone : les images se chargent à un écran de distance.</li>
+<li>Fond de la fresque en 1600 px pour tous : copie de 800 px pour les téléphones.</li>
+<li>Polices complètes : réduites aux caractères utilisés, sans changer leur aspect.</li>
+</ul>
+<p>Même contenu, mêmes images, mêmes polices. Les tests passent.</p>
+
+<p class="note">Le CO2 est une <b>estimation</b> (modèle Sustainable Web Design v3 : 0,81 kWh/Go × 442 gCO2e/kWh), pas une mesure.
+Mesures brutes : <a href="https://github.com/Hashimi01/ecobudget/tree/main/proofs/musee-vivant">proofs/musee-vivant</a> ·
+détail : <a href="https://github.com/Hashimi01/ecobudget/blob/main/REPORT.md">REPORT.md</a> ·
+skill : <a href="https://github.com/Hashimi01/ecobudget">Hashimi01/ecobudget</a></p>
+</main></body></html>
