@@ -1,0 +1,66 @@
+name: EcoBudget
+description: Runs the project's resource budget (KB per page, requests, JS, SQL per request, server ms, gCO2e estimation) on the real code and fails when a budget is exceeded.
+branding:
+  icon: activity
+  color: green
+inputs:
+  budget:
+    description: Path to budget.json, from the repository root
+    default: budget.json
+  setup:
+    description: Shell command that installs the project (run before measuring)
+    default: npm ci
+  browser:
+    description: Install Chromium to measure pages ("true") or measure requests only ("false")
+    default: "true"
+  playwright-dir:
+    description: Folder whose node_modules holds Playwright (to install its Chromium)
+    default: .
+  comment:
+    description: Post the table as a comment on pull requests ("true"/"false")
+    default: "true"
+  github-token:
+    description: Token used to comment on pull requests
+    default: ${{ github.token }}
+outputs:
+  over:
+    description: Number of budget overruns
+    value: ${{ steps.check.outputs.over }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install the project
+      shell: bash
+      run: ${{ inputs.setup }}
+    - name: Install Chromium for page measurements
+      if: inputs.browser == 'true'
+      shell: bash
+      working-directory: ${{ inputs.playwright-dir }}
+      run: npx playwright install --with-deps chromium
+    - name: Measure against the budget
+      id: check
+      shell: bash
+      run: |
+        set +e
+        node "${{ github.action_path }}/skills/greenskill-analyser/scripts/ecobudget.mjs" check "${{ inputs.budget }}" --out ecobudget-results.json --md ecobudget.md
+        code=$?
+        set -e
+        cat ecobudget.md >> "$GITHUB_STEP_SUMMARY"
+        over=$(node -e "console.log(require('./ecobudget-results.json').over?.length ?? 0)" 2>/dev/null || echo 0)
+        echo "over=$over" >> "$GITHUB_OUTPUT"
+        echo "code=$code" >> "$GITHUB_OUTPUT"
+    - name: Comment on the pull request
+      if: github.event_name == 'pull_request' && inputs.comment == 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: gh pr comment "${{ github.event.pull_request.number }}" --body-file ecobudget.md --edit-last || gh pr comment "${{ github.event.pull_request.number }}" --body-file ecobudget.md
+    - name: Fail if over budget
+      if: steps.check.outputs.code != '0'
+      shell: bash
+      run: |
+        echo "::error::EcoBudget: ${{ steps.check.outputs.over }} budget overrun(s), see the job summary."
+        exit 1

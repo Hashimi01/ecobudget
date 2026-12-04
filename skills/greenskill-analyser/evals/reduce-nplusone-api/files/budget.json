@@ -1,0 +1,15 @@
+{
+  "project": "Musée (fixture)",
+  "start": { "cwd": ".", "command": ["node", "server.mjs"], "env": {}, "port": 3298, "ready": "/health" },
+  "pages": [],
+  "requests": [
+    { "method": "GET", "path": "/api/works" },
+    { "method": "GET", "path": "/api/works.csv" }
+  ],
+  "budget": {
+    "page": { "transferKB": 300, "requests": 25, "jsKB": 100, "sqlPerVisit": 15 },
+    "request": { "sqlQueries": 5, "serverMs": 20, "payloadKB": 40, "outgoingCalls": 0 },
+    "co2PerVisitG": 0.1
+  },
+  "co2": { "model": "Sustainable Web Design v3 (estimation)", "kWhPerGB": 0.81, "gridGPerKWh": 442 }
+}

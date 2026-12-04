@@ -1,0 +1,7 @@
+{
+  "name": "ecobudget",
+  "version": "1.0.0",
+  "description": "EcoBudget (/greenskill-analyser): set a resource budget, measure the real code, fix what exceeds it, prove the gain, keep it in CI.",
+  "author": { "name": "Équipe GRANDLINE, Nuit de l'Info 2026" },
+  "license": "MIT"
+}

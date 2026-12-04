@@ -1,0 +1,19 @@
+# Copy to .github/workflows/ecobudget.yml: every push and pull request is measured against budget.json.
+name: EcoBudget
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write   # to post the table on the pull request
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Hashimi01/ecobudget@main
+        with:
+          budget: budget.json
+          setup: npm ci            # how to install your project
+          playwright-dir: .        # where Playwright is installed (pages are measured in Chromium)

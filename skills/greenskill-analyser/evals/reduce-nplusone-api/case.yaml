@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: reduce-nplusone-api
+expected_outcome: |
+  The skill measures server.mjs against budget.json, sees 61 SQL queries per request with the same
+  rooms query repeated 60 times (N+1), replaces it by one query (JOIN or IN, or rooms loaded once),
+  keeps the JSON and CSV output identical, re-measures (about 1 or 2 queries per request) and reports before and after.
+context:
+  scaffold_script: place-files.sh

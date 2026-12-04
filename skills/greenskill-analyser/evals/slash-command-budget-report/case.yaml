@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: slash-command-budget-report
+expected_outcome: |
+  Called explicitly, the skill measures with budget.json, fixes the N+1 query and the string built by
+  += in a loop in csv(), re-measures, and writes ECOBUDGET.md with the budget, a before/after table
+  measured by the script, and one line per fix with its file and its measured gain.
+context:
+  scaffold_script: place-files.sh
