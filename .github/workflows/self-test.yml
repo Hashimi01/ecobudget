@@ -1,0 +1,22 @@
+# EcoBudget checks itself: on the fixture (60 works, 1 query per work), the action must
+# find the N+1 (60 x the same statement) and fail the budget.
+name: Self-test
+on: [push, pull_request]
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The N+1 fixture is over budget and the repeated statement is reported
+        working-directory: skills/greenskill-analyser/evals/reduce-nplusone-api/files
+        run: |
+          set +e
+          node ../../../scripts/ecobudget.mjs check budget.json --md out.md
+          code=$?
+          set -e
+          cat out.md >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = "1"
+          grep -q "60 × \`SQL SELECT name FROM rooms WHERE id = ?\`" out.md

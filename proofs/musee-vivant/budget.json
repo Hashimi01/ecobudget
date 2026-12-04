@@ -1,0 +1,29 @@
+{
+  "project": "Le Musée Vivant",
+  "start": {
+    "cwd": "app",
+    "command": ["node", "--disable-warning=ExperimentalWarning", "--import", "tsx", "src/server.ts"],
+    "env": { "DB_PATH": ":memory:" },
+    "port": 3299,
+    "ready": "/api/health"
+  },
+  "pages": ["/", "/fresque", "/salles/espace", "/oeuvre/1", "/souvenirs", "/expositions", "/machines"],
+  "requests": [
+    { "method": "GET", "path": "/api/achievements?limit=100" },
+    { "method": "GET", "path": "/api/achievements/1" },
+    { "method": "GET", "path": "/api/hall-of-fame" },
+    { "method": "GET", "path": "/api/stats" },
+    { "method": "GET", "path": "/api/themes" },
+    { "method": "GET", "path": "/api/exhibitions" },
+    { "method": "GET", "path": "/api/exhibitions/1" },
+    { "method": "GET", "path": "/api/visite" },
+    { "method": "GET", "path": "/api/collections/hasards" },
+    { "method": "GET", "path": "/api/fresque" }
+  ],
+  "budget": {
+    "page": { "transferKB": 300, "requests": 25, "jsKB": 100, "sqlPerVisit": 15 },
+    "request": { "sqlQueries": 5, "serverMs": 20, "payloadKB": 40, "outgoingCalls": 0 },
+    "co2PerVisitG": 0.1
+  },
+  "co2": { "model": "Sustainable Web Design v3 (estimation)", "kWhPerGB": 0.81, "gridGPerKWh": 442 }
+}
