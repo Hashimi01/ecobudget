@@ -1,0 +1,11 @@
+## EcoBudget · Musée (fixture)
+
+Mesuré le 2026-12-04T03:22:14.822Z. **Budget respecté**.
+
+| Requête | SQL | Appels sortants | ms serveur | Ko |
+|---|---|---|---|---|
+| `GET /api/works` | 61 → **1** | 0 | 2.81 → **1.85** | 3.4 |
+| `GET /api/works.csv` | 61 → **1** | 0 | 2.37 → **3.37** | 1.2 |
+
+Budget par requête : ≤ 5 SQL, ≤ 0 appel sortant, ≤ 20 ms serveur, ≤ 40 Ko.
+

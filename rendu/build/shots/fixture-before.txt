@@ -1,0 +1,21 @@
+## EcoBudget · Musée (fixture)
+
+Mesuré le 2026-12-04T03:22:13.327Z. **2 dépassement(s)**.
+
+| Requête | SQL | Appels sortants | ms serveur | Ko |
+|---|---|---|---|---|
+| `GET /api/works` | 61 ✗ | 0 | 2.81 | 3.4 |
+| `GET /api/works.csv` | 61 ✗ | 0 | 2.37 | 1.2 |
+
+Budget par requête : ≤ 5 SQL, ≤ 0 appel sortant, ≤ 20 ms serveur, ≤ 40 Ko.
+
+**Instructions répétées dans une même requête** (signature d’une boucle : N+1, appel réseau en boucle) :
+
+- `GET /api/works` : 60 × `SQL SELECT name FROM rooms WHERE id = ?`
+- `GET /api/works.csv` : 60 × `SQL SELECT name FROM rooms WHERE id = ?`
+
+**Dépassements :**
+
+- GET /api/works : sqlQueries = 61 > 5
+- GET /api/works.csv : sqlQueries = 61 > 5
+

@@ -1,0 +1,180 @@
+{
+  "project": "Le Musée Vivant",
+  "measuredAt": "2026-12-04T03:30:51.569Z",
+  "requests": [
+    {
+      "name": "GET /api/achievements?limit=100",
+      "sqlQueries": 1,
+      "outgoingCalls": 0,
+      "serverMs": 17.7,
+      "payloadKB": 28.5,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/achievements/1",
+      "sqlQueries": 1,
+      "outgoingCalls": 0,
+      "serverMs": 7.85,
+      "payloadKB": 0.8,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/hall-of-fame",
+      "sqlQueries": 1,
+      "outgoingCalls": 0,
+      "serverMs": 8.36,
+      "payloadKB": 7.1,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/stats",
+      "sqlQueries": 1,
+      "outgoingCalls": 0,
+      "serverMs": 5.73,
+      "payloadKB": 0.1,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/themes",
+      "sqlQueries": 0,
+      "outgoingCalls": 0,
+      "serverMs": 6.87,
+      "payloadKB": 0.3,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/exhibitions",
+      "sqlQueries": 2,
+      "outgoingCalls": 0,
+      "serverMs": 8.24,
+      "payloadKB": 9.2,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/exhibitions/1",
+      "sqlQueries": 2,
+      "outgoingCalls": 0,
+      "serverMs": 7.8,
+      "payloadKB": 5.3,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/visite",
+      "sqlQueries": 2,
+      "outgoingCalls": 0,
+      "serverMs": 7.64,
+      "payloadKB": 4.5,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/collections/hasards",
+      "sqlQueries": 2,
+      "outgoingCalls": 0,
+      "serverMs": 5.27,
+      "payloadKB": 3,
+      "repeated": []
+    },
+    {
+      "name": "GET /api/fresque",
+      "sqlQueries": 2,
+      "outgoingCalls": 0,
+      "serverMs": 15.56,
+      "payloadKB": 28.6,
+      "repeated": []
+    }
+  ],
+  "pages": [
+    {
+      "name": "/",
+      "transferKB": 198,
+      "requests": 14,
+      "jsKB": 29,
+      "sqlPerVisit": 3,
+      "co2G": 0.068,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/app.js 19 Ko",
+        "/assets/fonts/atkinson-700.woff2 17 Ko"
+      ]
+    },
+    {
+      "name": "/fresque",
+      "transferKB": 259,
+      "requests": 14,
+      "jsKB": 29,
+      "sqlPerVisit": 3,
+      "co2G": 0.088,
+      "heaviest": [
+        "/assets/env/atrium-800.webp 74 Ko",
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/app.js 19 Ko"
+      ]
+    },
+    {
+      "name": "/salles/espace",
+      "transferKB": 283,
+      "requests": 14,
+      "jsKB": 29,
+      "sqlPerVisit": 1,
+      "co2G": 0.096,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/oeuvres/s/w8.webp 53 Ko",
+        "/assets/oeuvres/s/w23.webp 41 Ko"
+      ]
+    },
+    {
+      "name": "/oeuvre/1",
+      "transferKB": 186,
+      "requests": 13,
+      "jsKB": 29,
+      "sqlPerVisit": 2,
+      "co2G": 0.064,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/app.js 19 Ko",
+        "/assets/oeuvres/w1.webp 18 Ko"
+      ]
+    },
+    {
+      "name": "/souvenirs",
+      "transferKB": 253,
+      "requests": 13,
+      "jsKB": 29,
+      "sqlPerVisit": 1,
+      "co2G": 0.086,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/futur/s/vaccin-grippe.webp 65 Ko",
+        "/assets/futur/s/langues-signes.webp 21 Ko"
+      ]
+    },
+    {
+      "name": "/expositions",
+      "transferKB": 224,
+      "requests": 22,
+      "jsKB": 29,
+      "sqlPerVisit": 4,
+      "co2G": 0.077,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/app.js 19 Ko",
+        "/assets/fonts/atkinson-700.woff2 17 Ko"
+      ]
+    },
+    {
+      "name": "/machines",
+      "transferKB": 187,
+      "requests": 15,
+      "jsKB": 33,
+      "sqlPerVisit": 6,
+      "co2G": 0.064,
+      "heaviest": [
+        "/assets/fonts/bricolage-var.woff2 70 Ko",
+        "/assets/app.js 19 Ko",
+        "/assets/fonts/atkinson-700.woff2 17 Ko"
+      ]
+    }
+  ],
+  "over": []
+}
